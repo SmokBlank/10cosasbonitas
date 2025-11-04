@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Cosas que Amo de Ti</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to right, #ff6b6b, #f09433);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #fff;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: white;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        .item {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            margin: 5px 0;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: start;
+            font-size: 1rem;
+        }
+
+        .button-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: transparent;
+            border: none;
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        button .heart {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+
+        label {
+            display: none;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 10px #ff6b6b, 0 0 20px #f09433;
+            }
+            100% {
+                text-shadow: 0 0 20px #ff6b6b, 0 0 30px #f09433;
+            }
+        }
+
+        /* Ajustes para dispositivos móviles */
+        @media screen and (max-width: 600px) {
+            .container {
+                padding: 20px;
+                max-width: 90%;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            button {
+                font-size: 1.2rem;
+                padding: 8px 16px;
+            }
+
+            button .heart {
+                font-size: 1.5rem;
+            }
+
+            label {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>TOP 10 Cosas que Amo de Ti</h1>
+        <div id="itemsContainer">
+            <div class="item">1. Tu facilidad para hacerme reír ❤️</div>
+            <div class="item">2. La manera en que me haces sentir amado</div>
+            <div class="item">3. Cuando dices "5 minutos" y tardas 30 🥵</div>
+            <div class="item">4. Lo fuerte y resiliente que eres</div>
+            <div class="item">5. Hasta lo aburrido lo haces sonar interesante 😁</div>
+            <div class="item">6. Tu generosidad con los demás</div>
+            <div class="item">7. La cantidad de memes que me mandas 🥰</div>
+            <div class="item">8. Cómo siempre estás ahí para mí</div>
+            <div class="item">9. Siempre tienes la razón, aunque no la tengas ❤️</div>
+            <div class="item">10. Lo increíble que eres en todo lo que haces</div>
+        </div>
+        
+        <div class="button-container">
+            <button id="heartButton">
+                <span class="heart">❤️</span> 
+                Apreta el corazón para saber porque me gustas
+            </button>
+            <label id="messageLabel">Apreta el corazón para saber por qué me gustas</label>
+        </div>
+    </div>
+
+    <script>
+        let currentItem = 0;
+        const items = document.querySelectorAll('.item');
+        const messageLabel = document.getElementById('messageLabel');
+        const heartButton = document.getElementById('heartButton');
+
+        // Función para mostrar los siguientes items y mostrar el mensaje
+        function showNextItem() {
+            // Si el mensaje de bienvenida no ha sido mostrado
+            if (currentItem === 0) {
+                messageLabel.style.display = 'block';
+            }
+            // Si aún hay razones por mostrar
+            if (currentItem < items.length) {
+                items[currentItem].style.display = 'block';
+                currentItem++;
+            }
+        }
+
+        // Asociar el evento de clic al botón
+        heartButton.addEventListener('click', showNextItem);
+    </script>
+
+</body>
+</html>
